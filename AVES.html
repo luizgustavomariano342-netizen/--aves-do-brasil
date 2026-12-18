@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aves do Brasil | Criatório</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5ef;
+    color: #243328;
+}
+
+header {
+    background: linear-gradient(135deg, #123e29, #267849);
+    color: white;
+    padding: 28px 6%;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #d5eadb;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card span {
+    color: #718077;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-top: 10px;
+    color: #237447;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+    color: #195b35;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4dd;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #243328;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #27834d;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .85;
+    transform: translateY(-1px);
+}
+
+.primary {
+    background: #21804a;
+    color: white;
+}
+
+.secondary {
+    background: #e7f3e9;
+    color: #195b35;
+}
+
+.danger {
+    background: #ffe8e8;
+    color: #b52c2c;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.birds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+}
+
+.bird {
+    background: #fff;
+    padding: 20px;
+    border-radius: 13px;
+    border-left: 5px solid #27834d;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.bird h3 {
+    color: #195b35;
+    margin-bottom: 12px;
+}
+
+.bird p {
+    font-size: 14px;
+    margin: 8px 0;
+    color: #53645a;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e5f5e9;
+    color: #21804a;
+    margin: 10px 0;
+}
+
+.events {
+    margin-top: 15px;
+    border-top: 1px solid #e7ece8;
+    padding-top: 12px;
+}
+
+.events h4 {
+    margin-bottom: 10px;
+}
+
+.event {
+    background: #f5f8f4;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.event button {
+    margin-top: 7px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.event-form {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.event-form input, .event-form select {
+    padding: 9px;
+}
+
+.muted {
+    color: #829087;
+    font-size: 13px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718077;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+    .panel {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐦 AVES DO BRASIL</h1>
+    <p>Gestão completa do seu criatório de aves: reprodução, nascimento, mutações e desenvolvimento.</p>
+</header>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <span>Total de aves cadastradas</span>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <span>Machos</span>
+            <h2 id="machos">0</h2>
+        </div>
+
+        <div class="card">
+            <span>Fêmeas</span>
+            <h2 id="femeas">0</h2>
+        </div>
+
+        <div class="card">
+            <span>No ninho</span>
+            <h2 id="ninho">0</h2>
+        </div>
+    </div>
+
+    <!-- CADASTRAR AVE -->
+
+    <div class="panel">
+        <h2>➕ Cadastrar nova ave</h2>
+
+        <form id="birdForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Identificação da ave</label>
+                    <input id="nome" placeholder="Ex: Filhote 01">
+                </div>
+
+        
+<div>
+    <label>Raça da ave</label>
+    <select id="raca" required onchange="mostrarOutraRaca()">
+        <option value="">Selecione a raça</option>
+        <option value="Canário Belga">Canário Belga</option>
+        <option value="Calopsita">Calopsita</option>
+        <option value="Periquito Australiano">Periquito Australiano</option>
+        <option value="Agapornis">Agapornis</option>
+        <option value="Diamante de Gould">Diamante de Gould</option>
+        <option value="Manon">Manon</option>
+        <option value="Outros">Outros</option>
+    </select>
+
+    <input
+        type="text"
+        id="outraRaca"
+        placeholder="Digite o nome da raça"
+        style="display:none; margin-top:10px;"
+    >
+</div>
+         
+
+                <div>
+                    <label>Sexo</label>
+                    <select id="sexo" required>
+                        <option value="">Selecione</option>
+                        <option value="Macho">Macho</option>
+                        <option value="Fêmea">Fêmea</option>
+                        <option value="Não identificado">Não identificado</option>
+                    </select>
+                </div>
+
+               <div>
+    <label>Mutação / Cor</label>
+    <input
+        type="text"
+        id="mutacao"
+        placeholder="Ex: Fêmea canela"
+        required
+    >
+</div>
+
+                <div>
+                    <label>Data de nascimento</label>
+                    <input type="date" id="nascimento" required>
+                </div>
+
+                <div>
+                    <label>Data prevista de saída do ninho</label>
+                    <input type="date" id="saida" required>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="primary">Cadastrar ave</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ADICIONAR MUTAÇÃO -->
+
+    <div class="panel">
+        <h2>🎨 Gerenciar mutações e cores</h2>
+
+        <div class="form-grid">
+            <div>
+                <label>Nova mutação / cor</label>
+                <input id="novaMutacao" placeholder="Ex: Branco recessivo">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="secondary" onclick="adicionarMutacao()">
+                + Adicionar mutação
+            </button>
+        </div>
+
+        <div id="listaMutacoes" style="margin-top:18px"></div>
+    </div>
+
+    <!-- LISTA DE AVES -->
+
+    <div class="panel">
+        <div class="section-title">
+            <h2>🐤 Minhas aves</h2>
+            <input id="pesquisa" placeholder="Pesquisar ave..." style="max-width:250px">
+        </div>
+
+        <div class="birds" id="listaAves"></div>
+        <p class="muted" id="vazio" style="margin-top:15px">
+            Nenhuma ave cadastrada ainda.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Aves do Brasil © 2026 - Controle do Criatório
+</footer>
+
+<script>
+
+// DADOS SALVOS NO NAVEGADOR
+
+let aves = JSON.parse(localStorage.getItem("avesBrasil")) || [];
+
+let mutacoes = JSON.parse(localStorage.getItem("mutacoesBrasil")) || [
+    "Fêmea canela",
+    "Fêmea amarelo intenso",
+    "Macho amarelo intenso com preto"
+];
+
+// SALVAR
+
+function salvar() {
+    localStorage.setItem("avesBrasil", JSON.stringify(aves));
+    localStorage.setItem("mutacoesBrasil", JSON.stringify(mutacoes));
+}
+
+// DATA ATUAL NO FORMULÁRIO
+
+const nascimentoInput = document.getElementById("nascimento");
+const saidaInput = document.getElementById("saida");
+
+function dataLocal(date) {
+    const ano = date.getFullYear();
+    const mes = String(date.getMonth() + 1).padStart(2, "0");
+    const dia = String(date.getDate()).padStart(2, "0");
+    return `${ano}-${mes}-${dia}`;
+}
+
+nascimentoInput.value = dataLocal(new Date());
+
+// Sugestão inicial: 21 dias após o nascimento.
+// Essa data pode ser alterada manualmente.
+
+function calcularSaida() {
+    if (!nascimentoInput.value) return;
+
+    const data = new Date(nascimentoInput.value + "T12:00:00");
+    data.setDate(data.getDate() + 21);
+
+    saidaInput.value = dataLocal(data);
+}
+
+nascimentoInput.addEventListener("change", calcularSaida);
+calcularSaida();
+
+// FORMATAR DATA
+
+function formatarData(data) {
+    if (!data) return "Não informada";
+    return new Date(data + "T12:00:00").toLocaleDateString("pt-BR");
+}
+
+// ADICIONAR MUTACAO
+
+function atualizarMutacoes() {
+    const select = document.getElementById("mutacao");
+
+    select.innerHTML = '<option value="">Selecione a mutação</option>';
+
+    mutacoes.forEach(m => {
+        select.innerHTML += `<option value="${m}">${m}</option>`;
+    });
+
+    document.getElementById("listaMutacoes").innerHTML =
+        mutacoes.map((m, i) => `
+            <div class="event">
+                🎨 ${m}
+                <button class="danger" onclick="removerMutacao(${i})">
+                    Excluir
+                </button>
+            </div>
+        `).join("");
+}
+
+function adicionarMutacao() {
+    const campo = document.getElementById("novaMutacao");
+    const nome = campo.value.trim();
+
+    if (!nome) {
+        alert("Digite o nome da mutação.");
+        return;
+    }
+
+    if (mutacoes.some(m => m.toLowerCase() === nome.toLowerCase())) {
+        alert("Essa mutação já existe.");
+        return;
+    }
+
+    mutacoes.push(nome);
+    campo.value = "";
+
+    salvar();
+    atualizarMutacoes();
+}
+
+function removerMutacao(i) {
+    if (!confirm("Deseja excluir essa mutação da lista? As aves já cadastradas não serão alteradas.")) return;
+
+    mutacoes.splice(i, 1);
+    salvar();
+    atualizarMutacoes();
+}
+
+// CADASTRAR AVE
+function mostrarOutraRaca() {
+    const raca = document.getElementById("raca").value;
+    const campo = document.getElementById("outraRaca");
+
+    campo.style.display = raca === "Outros" ? "block" : "none";
+    campo.required = raca === "Outros";
+
+    if (raca !== "Outros") {
+        campo.value = "";
+    }
+}
+
+document.getElementById("birdForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const ave = {
+        id: Date.now() + Math.random(),
+        nome: document.getElementById("nome").value.trim() ||
+              "Ave " + (aves.length + 1),
+     raca: document.getElementById("raca").value === "Outros"
+    ? document.getElementById("outraRaca").value.trim()
+    : document.getElementById("raca").value,
+        sexo: document.getElementById("sexo").value,
+        mutacao: document.getElementById("mutacao").value,
+        nascimento: nascimentoInput.value,
+        saida: saidaInput.value,
+        eventos: []
+    };
+
+    if (ave.saida < ave.nascimento) {
+        alert("A saída do ninho não pode ser anterior ao nascimento.");
+        return;
+    }
+
+    aves.push(ave);
+    localStorage.setItem("avesBrasil", JSON.stringify(aves));
+
+    salvar();
+    atualizarTudo();
+
+    this.reset();
+    nascimentoInput.value = dataLocal(new Date());
+    calcularSaida();
+
+    alert("Ave cadastrada com sucesso!");
+});
+
+// STATUS DA AVE
+
+function calcularStatus(ave) {
+    const hoje = dataLocal(new Date());
+
+    if (hoje < ave.nascimento) return "Nascimento futuro";
+    if (hoje < ave.saida) return "No ninho";
+    return "Saída prevista alcançada";
+}
+
+// ADICIONAR VÁRIAS DATAS E ACONTECIMENTOS
+
+function adicionarEvento(id) {
+    const tipo = document.getElementById("tipo" + id).value;
+    const data = document.getElementById("data" + id).value;
+    const descricao = document.getElementById("desc" + id).value.trim();
+
+    if (!data || !descricao) {
+        alert("Preencha a data e a descrição.");
+        return;
+    }
+
+    const ave = aves.find(a => a.id === id);
+
+    if (!ave) return;
+
+    ave.eventos.push({
+        tipo: tipo,
+        data: data,
+        descricao: descricao
+    });
+
+    salvar();
+    renderizarAves();
+}
+
+function excluirEvento(id, indice) {
+    const ave = aves.find(a => a.id === id);
+    if (!ave) return;
+
+    ave.eventos.splice(indice, 1);
+    salvar();
+    renderizarAves();
+}
+
+// EXCLUIR AVE
+
+function excluirAve(id) {
+    if (!confirm("Tem certeza que deseja excluir esta ave?")) return;
+
+    aves = aves.filter(a => a.id !== id);
+
+    salvar();
+    atualizarTudo();
+}
+
+// MOSTRAR AVES
+
+function renderizarAves() {
+    const busca = document.getElementById("pesquisa").value.toLowerCase();
+
+    const filtradas = aves.filter(a =>
+        (a.nome + " " + a.mutacao + " " + a.sexo)
+        .toLowerCase().includes(busca)
+    );
+
+    const lista = document.getElementById("listaAves");
+
+    document.getElementById("vazio").style.display =
+        filtradas.length ? "none" : "block";
+
+    lista.innerHTML = filtradas.map(ave => `
+        <div class="bird">
+
+            <h3>🐦 ${ave.nome}</h3>
+
+            <p><strong>Raça:</strong> ${ave.raca}</p>
+            <p><strong>Sexo:</strong> ${ave.sexo}</p>
+            <p><strong>Mutação:</strong> ${ave.mutacao}</p>
+            <p><strong>Nascimento:</strong> ${formatarData(ave.nascimento)}</p>
+            <p><strong>Saída do ninho:</strong> ${formatarData(ave.saida)}</p>
+
+            <span class="status">${calcularStatus(ave)}</span>
+
+            <div class="events">
+                <h4>📅 Histórico da ave</h4>
+
+                ${
+                    ave.eventos.length
+                    ? ave.eventos.map((ev, i) => `
+                        <div class="event">
+                            <strong>${ev.tipo}</strong><br>
+                            ${formatarData(ev.data)}<br>
+                            ${ev.descricao}
+                            <br>
+                            <button class="danger"
+                            onclick="excluirEvento(${ave.id}, ${i})">
+                                Excluir
+                            </button>
+                        </div>
+                    `).join("")
+                    : '<p class="muted">Nenhum acontecimento registrado.</p>'
+                }
+
+                <div class="event-form">
+
+                    <label>Adicionar acontecimento</label>
+
+                    <select id="tipo${ave.id}">
+                        <option>Nascimento</option>
+                        <option>Desenvolvimento</option>
+                        <option>Saída do ninho</option>
+                        <option>Observação</option>
+                        <option>Outro</option>
+                    </select>
+
+                    <input type="date" id="data${ave.id}">
+
+                    <input id="desc${ave.id}"
+                    placeholder="Descreva o acontecimento">
+
+                    <button class="secondary"
+                    onclick="adicionarEvento(${ave.id})">
+                        + Adicionar data
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="danger" onclick="excluirAve(${ave.id})">
+                    Excluir ave
+                </button>
+            </div>
+
+        </div>
+    `).join("");
+}
+
+// ATUALIZAR CONTADORES
+
+function atualizarContadores() {
+    document.getElementById("total").textContent = aves.length;
+
+    document.getElementById("machos").textContent =
+        aves.filter(a => a.sexo === "Macho").length;
+
+    document.getElementById("femeas").textContent =
+        aves.filter(a => a.sexo === "Fêmea").length;
+
+    document.getElementById("ninho").textContent =
+        aves.filter(a => calcularStatus(a) === "No ninho").length;
+}
+
+function atualizarTudo() {
+    atualizarContadores();
+    renderizarAves();
+    atualizarMutacoes();
+}
+
+// PESQUISA
+
+document.getElementById("pesquisa").addEventListener("input", renderizarAves);
+
+// INICIAR
+
+atualizarTudo();
+
+</script>
+
+</body>
+</html>
